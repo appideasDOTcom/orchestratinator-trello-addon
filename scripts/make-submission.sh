@@ -9,7 +9,10 @@
 # sums to send, and with what differs from the submission before it.
 set -eu
 
-number=${1:?Give the submission number, such as 6.}
+number=${1:-}
+case "$number" in
+  '' | 0* | *[!0-9]*) echo "Give the submission number, such as 6."; exit 2 ;;
+esac
 root=$(cd "$(dirname "$0")/.." && pwd)
 list=${2:-"$root/../orchestratinator-add-ons"}
 [ -f "$list/tools/pack.mjs" ] || { echo "No add-ons repository at $list. Give its path."; exit 2; }

@@ -5,8 +5,8 @@ description: Run the public add-ons list's own tools (validate, pack, check, cal
 
 # The list's tools
 
-Run on 2026-12-25 on the list's template and the listed Jira add-on, since this
-repo has no add-on yet. Where a step was not run here, it says so.
+Run on 2026-12-25 on the list's template, the listed Jira add-on and this repo's
+`addon/`. Where a step was not run here, it says so.
 
 ## Node 24 first
 
@@ -61,5 +61,6 @@ node tools/call.mjs <folder> <tool> '<arguments as JSON>' --set key=value
 
 ## Handing over a pack
 
-The Jira repo's `addon-kit` skill has the steps for a submission file, and its
-`release-to-list` skill those for the public list. Neither has been done here.
+`scripts/make-submission.sh <number>` makes a submission file (the `sign-in-addon`
+skill has the steps). The Jira repo's
+`release-to-list` skill has the steps for the public list, not done from here.

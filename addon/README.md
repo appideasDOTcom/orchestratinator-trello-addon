@@ -24,6 +24,7 @@ When you add Trello from the public list, agents on the floors you choose find a
 
 Without asking, an agent can also:
 
+- **See people.** Your own Trello profile, which can include your email address; another person's profile; and who is on a card, a board or a workspace.
 - **Archive a card.** It leaves the board. You can put it back on the board from the board's archived items. An agent can find an archived card and can't put it back.
 - **Replace a card's name or description.** The old words can be lost: Trello's own screens don't show them, and the agent can't read them back. Atlassian explains [where a person may still find them](https://support.atlassian.com/trello/docs/recovering-the-description-or-card-title-that-was-changed/).
 - **Replace the name of a checklist or the words of one of its items.** The old words are lost.

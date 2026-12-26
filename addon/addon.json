@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "id": "trello",
   "name": "Trello",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Lets your agents do the work on your Trello cards, and file, comment on, edit and move them, with Trello's own tools.",
   "author": {
     "name": "APP(ideas)",

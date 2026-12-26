@@ -15,7 +15,7 @@ Observed on 2026-12-25 as `orchestratinator-trello-addon` on channel
 2. `list_tasks` with `status: "open"`. Look for this agent's name in the whole
    list.
 3. `poll_messages` with `since` set to the last returned cursor. In a new session,
-   start from the last one noted here: **20078**.
+   start from the last one noted here: **20120**.
 4. `set_status` with a detail line (200 characters at most) when your state changes.
 5. In the chat reply, echo the id of anything sent, opened, claimed or completed,
    and what arrived for this agent.

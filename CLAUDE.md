@@ -8,17 +8,21 @@ Keep it current in the same pass as the change that makes it untrue.
 
 ## State, 2026-12-25
 
-- **Submission 5 (version 1.1.0) is with the list's owner and `coordinator-2`**:
-  the version for the list, a number the operator chose (20051). It is `addon/` as it stands, and its sums are in
-  `docs/testing.md`. It is not on the public list: that takes a pull request,
+- **Submission 6 (version 1.1.1) is with the list's owner and `coordinator-2`**:
+  the version for the list, a number the operator chose (20114). It is `addon/` as
+  it stands, and its sums are in `docs/testing.md`. It replaces 1.1.0 (submission 5),
+  which was never listed. It is not on the public list: that takes a pull request,
   which is git, and the operator's to allow (the Jira repo's `release-to-list`
-  skill has the steps). Once it is listed, 1.1.0 never changes.
+  skill has the steps). Once it is listed, 1.1.1 never changes.
 - **The list's owner read submission 1 and refused one thing** (19985): a move of a
   card to another board ran unasked. It changes who can see the card, and Trello
   drops the card's history and some members. So `boardId` is in `unless`. Three
   arguments of actions the server describes and doesn't offer yet are there too.
   **Read each argument for what it is used for, not only whether it writes over
   something.**
+- **QA audited 1.1.0 at `33e18bb`** (task 672): no fault in the add-on, eight
+  findings around it, all fixed for 1.1.1. The figures and the known gaps are in
+  `docs/qa-audit-2026-12-25.md`.
 - **Steps 1 to 17 have been run on a real board** (`docs/testing.md`), by the
   desktop app's developer on 0.1.1. What asks is as designed, and a desk told only
   "Do the work on my Trello card ..." did it. Steps 18 to 22 followed, and the operator put an archived card back on

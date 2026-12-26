@@ -5,7 +5,7 @@ description: Build, change or release this add-on, which signs in to Trello's ow
 
 # An add-on that signs in
 
-How Trello 1.1.0 was made on 2026-12-25, in five submissions. The rules are the
+How Trello 1.1.1 was made on 2026-12-25, in six submissions. The rules are the
 add-ons repository's REFERENCE.md. This is what it does not say.
 
 ## Can the service be signed in to? (no sign-in needed)
@@ -14,11 +14,16 @@ add-ons repository's REFERENCE.md. This is what it does not say.
 node scripts/can-sign-in.mjs <the server's address>
 ```
 
-It reads the server's 401, the metadata that names, and the authorization
-server's metadata, and says yes or no for each part: a program can register
-itself, with no secret, with PKCE S256. It also prints the scopes the server
-lists. Tried on Trello's and Jira's servers (yes) and on a plain website (no).
-`sites` has to cover the server's host and the sign-in page's. A yes is on paper:
+It reads the server's refusal, its metadata (named there, or at the standard
+address), and the authorization server's metadata, and says yes or no for each
+part: a program can register itself, with no secret, with PKCE S256, and there is
+a sign-in page and a token address, each on https. It also prints the scopes the server lists
+and the hosts `sites` must cover. Tried on Trello's and Jira's servers (yes) and
+on a plain website (no). QA found its first version wrong in eight cases, four of
+them a false no, which sends an add-on toward a connector it doesn't need: before
+believing a no, read which part it names. One no is stricter than the app's check
+on purpose: a service whose token methods are listed without `none`. The app asks
+to register anyway, and refuses if the service gives it another method. A yes is on paper:
 the app's own yes or no is a script of core's, so ask `coordinator-2` to run it.
 
 ## The tool list needs a person
@@ -45,8 +50,8 @@ Read every argument of every tool that writes, and what each is **used for**:
   another. Say which actions that leaves unasked, to the list's owner and
   `coordinator-2`, and don't work round it. For Trello the operator ruled that
   rewording runs unasked and the README says the old words can be lost.
-- Write each decision in `test/trello-names.json`. The tests hold the manifest and
-  some README sentences to it.
+- Write each decision in `test/trello-names.json`. The tests hold the manifest to
+  it, and hold the README's promises word for word: a new wording is a new reading.
 
 ## Checks
 
