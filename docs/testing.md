@@ -6,6 +6,7 @@
 |---|---|---|
 | `npm test` | Every tool the manifest names is in `test/trello-names.json`; every argument decided to ask is in `unless`; the tools decided to ask every time are not everyday, and every other tool is. The server's address, the twelve scopes, `sites` and the lowest app version are as written down. Thirteen of the README's promises and warnings are there word for word (`promises` in `test/manifest.test.mjs`). Broken copies of the manifest are seen to fail. `can-sign-in.mjs` answers as it should for a stand-in service with one thing changed at a time, and `make-submission.sh` refuses what is not a number | Whether Trello's server still has those names: no tool is called. Whether a README sentence is true, or is contradicted by a new one elsewhere. Whether `can-sign-in.mjs` agrees with the app. Packing |
 | `node test/check-names.mjs addon test/trello-names.json <the server's list>` | The same, held to a tool list the server answered with | That list needs a person's sign-in, and is not kept in this repository |
+| `npm run test:breakages` | 73 breakages of a copy, one at a time, each of which turns a test red | A fault nobody thought to make |
 | `npm run lint` | ESLint's recommended rules and six more, with inline switches turned off | |
 | The add-ons list's `validate`, `pack`, `check` | The folder is a well-formed add-on, and the archive holds exactly its files | They read the folder only: no sign-in, no tool |
 | A run on a real board (below) | What the tools do | |
@@ -19,6 +20,7 @@ Node 24 or later must be the `node` on your path.
 ```
 npm install
 npm test
+npm run test:breakages
 npm run lint
 ```
 
@@ -29,7 +31,7 @@ https://github.com/appideasDOTcom/orchestratinator-add-ons.
 
 | Date | What | `npm test` | Lint | Names against the server's list | `validate` | `pack` | `check` |
 |---|---|---|---|---|---|---|---|
-| 2026-12-25 | Submission 6, version 1.1.1: one README line, that agents can see people, from QA's audit; the number is the operator's. The tests and scripts were reworked after the same audit | 106 of 106 | clean | "11 tools. Nothing wrong." | "Trello 1.1.1 (trello): 11 tools. Nothing wrong." | `trello-1.1.1.tgz`, 3384 bytes, sha256 `6628e68c492d8e7eb1ac329126c2df8e142e16ac3c8a01ba6b93ec608ba95e8e` | "2 add-ons. Nothing wrong." |
+| 2026-12-25 | Submission 6, version 1.1.1, on the public list since 2026-12-26: one README line, that agents can see people, from QA's audit; the number is the operator's. The tests and scripts were reworked after the same audit | 106 of 106 | clean | "11 tools. Nothing wrong." | "Trello 1.1.1 (trello): 11 tools. Nothing wrong." | `trello-1.1.1.tgz`, 3384 bytes, sha256 `6628e68c492d8e7eb1ac329126c2df8e142e16ac3c8a01ba6b93ec608ba95e8e` | "2 add-ons. Nothing wrong." |
 | 2026-12-25 | Submission 5, version 1.1.0: the number the operator chose for the list, and the archive sentence names no button | 15 of 15 | clean | "11 tools. Nothing wrong." | "Trello 1.1.0 (trello): 11 tools. Nothing wrong." | `trello-1.1.0.tgz`, 3320 bytes, sha256 `fa4f3c2ae078f18fd84dde238720a25a4525b882ff50aa0b1d1bbd06a8dce996` | "2 add-ons. Nothing wrong." |
 | 2026-12-25 | Submission 4, version 1.0.0: the version for the list, and one README sentence on checklist items on paid plans | 15 of 15 | clean | "11 tools. Nothing wrong." | "Trello 1.0.0 (trello): 11 tools. Nothing wrong." | `trello-1.0.0.tgz`, 3321 bytes, sha256 `bf8966b4086cc6e9aae38edc8c0cedd3d75d8c94ca2978212986f683a3ccc063` | "2 add-ons. Nothing wrong." |
 | 2026-12-25 | Submission 3, version 0.1.2: README only (several workspaces, what can be lost, checklist items on paid plans, the due time zone) | 15 of 15 | clean | "11 tools. Nothing wrong." | "Trello 0.1.2 (trello): 11 tools. Nothing wrong." | `trello-0.1.2.tgz`, 3272 bytes, sha256 `74d5a551bc40880d025e7d2c28768ea0d9e3414b7b3a2fe21d5f5e3b61b02d32` | "2 add-ons. Nothing wrong." |
