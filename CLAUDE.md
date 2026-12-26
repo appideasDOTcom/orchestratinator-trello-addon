@@ -8,11 +8,56 @@ Keep it current in the same pass as the change that makes it untrue.
 
 ## State, 2026-12-25
 
-- **Onboarded, and nothing is built.** The operator said not to begin feature
-  work yet. Start when the operator says so in your session. A wider hold on new
-  add-on work, from the same day, is the operator's to lift too.
-- **Nothing about Trello itself has been researched.** Anything below about
-  Trello is a lead and says so.
+- **Submission 5 (version 1.1.0) is with the list's owner and `coordinator-2`**:
+  the version for the list, a number the operator chose (20051). It is `addon/` as it stands, and its sums are in
+  `docs/testing.md`. It is not on the public list: that takes a pull request,
+  which is git, and the operator's to allow (the Jira repo's `release-to-list`
+  skill has the steps). Once it is listed, 1.1.0 never changes.
+- **The list's owner read submission 1 and refused one thing** (19985): a move of a
+  card to another board ran unasked. It changes who can see the card, and Trello
+  drops the card's history and some members. So `boardId` is in `unless`. Three
+  arguments of actions the server describes and doesn't offer yet are there too.
+  **Read each argument for what it is used for, not only whether it writes over
+  something.**
+- **Steps 1 to 17 have been run on a real board** (`docs/testing.md`), by the
+  desktop app's developer on 0.1.1. What asks is as designed, and a desk told only
+  "Do the work on my Trello card ..." did it. Steps 18 to 22 followed, and the operator put an archived card back on
+  its board (the card's three-dots menu, Restore; dragging it did not do it). **A README names no button or menu nobody has seen.** The readings are in `.captures/`. Not seen: Atlassian's way of
+  getting a replaced description back, and whether Remove ends the access there.
+- **Rewording runs unasked** (operator, 2026-12-25, relayed in 20026): an agent may
+  replace a card's description or name and reword a checklist or its items without
+  asking, though Trello keeps the old words nowhere an agent or its screens can
+  reach. Offered "only rewording asks" (a change to the format) and "all of it
+  asks", the operator chose this. So `everyday` stays as in 0.1.1, and the README
+  must say plainly that the old words can be lost. A test row holds that sentence.
+- **It signs in** at `https://mcp.trello.com/v1`, Trello's own server, with
+  Atlassian's sign-in. `coordinator-2`'s check of it said yes, and a person has
+  signed in once, for a script that read the tool list.
+- **It asks for all twelve scopes the server lists.** With seven, Atlassian's page
+  kept Accept disabled; with twelve it went through. Don't narrow them by trial:
+  each try is a press by the operator.
+- **Which tools, and which ask** (`coordinator-2`'s steer, 19976 on, taken): the
+  seven reading tools, `trelloWriteCard` and `trelloWriteChecklist` run without
+  asking; `trelloWriteCard` asks when given `commentId` or `boardId`; `trelloWriteList` and
+  `trelloWriteBoard` ask every time; the Inbox and Planner tools are not named.
+- **Every tool chooses what it does by an `action` value**, and `unless` sees only
+  which arguments are given. So one action of a tool can't ask while another runs.
+  Archiving a card, and replacing a description, run unasked for that reason, and
+  the README says so. This is reported to `coordinator-2` as a finding about the
+  format. Don't work round it.
+- **The server's tool list** is `.captures/trello-mcp-tools.2026-12-25.json` (git
+  ignores it; sha256 `10c494bb29c69bb7d642b62989248bf43defb916f65caac8ac20a402535caf5b`).
+  It is another company's text: keep it out of this repository. Sent submissions
+  are kept in `.captures/submissions/`.
+- **The operator's Trello workspace named APPideas is disposable** (operator,
+  2026-12-25). A run may make, move, comment on and archive there, and only there.
+  Everything a run makes has a name starting `orch-test`.
+- Settled for Trello by `coordinator-2` (19951): MIT, author "APP(ideas)", tools
+  only. **The operator picks the version for the list**: ask before packing it. The icon is the
+  company designer's: don't change it.
+- **Hand-overs**: each submission is numbered and whole, packed in a copy of the
+  list's repository, and sent with `send_file` to `orchestratinator-add-ons` and
+  `coordinator-2`, with what changed and both sums.
 
 ## Who you are here
 
@@ -71,17 +116,9 @@ action, so a sign-in is preferred where it is possible. Check in this order:
 4. Can its scopes be held to Trello, and leave out deleting?
 5. Only if one of those fails: a connector on Trello's public REST API.
 
-**One lead.** On 2026-12-25 the `discover` tool of Atlassian's server
-(`mcp.atlassian.com/v2/mcp`) named Trello among the products it searches. That
-list, read at the plain address, had no tool named for Trello. The longer list at
-`?tools=all` has not been looked at for Trello, and reading it takes a person's
-sign-in. The general tools (`discover`, `executeRead`, `executeWrite`,
-`executeDestructive`) are not a way round: they run other tools by name, so one
-"yes" allows everything.
-
-`coordinator-2` has the script that reads a service's tool list. Whether this
-repo may carry a copy, or publish such a list, is not settled. Keep any list in
-`.captures/`, which git ignores.
+**For Trello the answer was a sign-in**, settled in an hour from public pages:
+the server's 401 names its metadata, which names the authorization server and its
+registration address. Read those before anything else.
 
 ## Rulings
 
@@ -90,8 +127,7 @@ repo may carry a copy, or publish such a list, is not settled. Keep any list in
 | Use the other company's name, never its logo, in the icon or a window | Every add-on (operator) |
 | Expected tool calls don't ask each time (`server.everyday`). Never for what can't be undone. It works only for an add-on from the public list | Every add-on (operator) |
 | Guests on a floor use the service as the person who added it, and the README warns of it | Jira (operator); the list's REFERENCE describes it for all |
-| License MIT; author "APP(ideas)", `https://appideas.com` | Jira (`coordinator-2`). **Confirm for Trello before listing** |
-| Tools only, no window; version 1.2.x | Jira only. **Ask for Trello.** The operator picks the version, before QA measures the final pack |
+| License MIT; author "APP(ideas)", `https://appideas.com`; tools only, no window | Jira and Trello (`coordinator-2`) |
 
 ## What the Jira add-on learned
 

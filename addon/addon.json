@@ -1,0 +1,62 @@
+{
+  "manifest_version": 1,
+  "id": "trello",
+  "name": "Trello",
+  "version": "1.1.0",
+  "description": "Lets your agents do the work on your Trello cards, and file, comment on, edit and move them, with Trello's own tools.",
+  "author": {
+    "name": "APP(ideas)",
+    "url": "https://appideas.com"
+  },
+  "license": "MIT",
+  "icon": "icon.svg",
+  "sites": [
+    "trello.com",
+    "atlassian.com"
+  ],
+  "server": {
+    "type": "remote",
+    "url": "https://mcp.trello.com/v1",
+    "scopes": [
+      "offline_access",
+      "read:me",
+      "read:account",
+      "read:board:trello",
+      "write:board:trello",
+      "read:organization:trello",
+      "write:organization:trello",
+      "read:member:trello",
+      "read:member.inbox:trello",
+      "write:member.inbox:trello",
+      "read:member.planner:trello",
+      "write:member.planner:trello"
+    ],
+    "tools": [
+      "trelloReadMember",
+      "trelloReadWorkspace",
+      "trelloSearch",
+      "trelloReadBoard",
+      "trelloReadList",
+      "trelloReadCard",
+      "trelloReadChecklist",
+      "trelloWriteCard",
+      "trelloWriteChecklist",
+      "trelloWriteList",
+      "trelloWriteBoard"
+    ],
+    "everyday": [
+      "trelloReadMember",
+      "trelloReadWorkspace",
+      "trelloSearch",
+      "trelloReadBoard",
+      "trelloReadList",
+      "trelloReadCard",
+      "trelloReadChecklist",
+      { "tool": "trelloWriteCard", "unless": ["commentId", "boardId", "memberId", "customFieldId", "customFieldValue"] },
+      "trelloWriteChecklist"
+    ]
+  },
+  "compatibility": {
+    "orchestratinator": ">=0.20.0"
+  }
+}

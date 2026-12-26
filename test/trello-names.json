@@ -1,0 +1,43 @@
+{
+  "about": "Names only, written for this repository on 2026-12-25 from the tool list Trello's server answered with that day: the tools the add-on may name, and what was decided for every argument of each tool that changes something. 'asks' belongs in the manifest's unless; 'runs' was read and may run without asking. 'everyday': false means the whole tool asks at every call. Every tool also takes 'action', which chooses what it does; the manifest cannot tell one action from another, so a decision here is for the tool with all of its actions.",
+  "tools": [
+    { "name": "trelloReadMember" },
+    { "name": "trelloReadWorkspace" },
+    { "name": "trelloSearch" },
+    { "name": "trelloReadBoard" },
+    { "name": "trelloReadList" },
+    { "name": "trelloReadCard" },
+    { "name": "trelloReadChecklist" },
+    {
+      "name": "trelloWriteCard",
+      "writes": true,
+      "required": ["action"],
+      "asks": ["commentId", "boardId", "memberId", "customFieldId", "customFieldValue"],
+      "why": "commentId: changes a comment that is there. boardId: only for a move to another board, which changes who can see the card and drops its history and some members. memberId, customFieldId, customFieldValue: for actions the server describes and does not offer yet.",
+      "runs": ["action", "cardId", "listId", "name", "desc", "due", "dueReminder", "pos", "labelId", "text"]
+    },
+    {
+      "name": "trelloWriteChecklist",
+      "writes": true,
+      "required": ["action"],
+      "asks": [],
+      "runs": ["action", "cardId", "checklistId", "itemId", "name", "text", "checked", "pos", "due", "memberId", "toChecklistId"]
+    },
+    {
+      "name": "trelloWriteList",
+      "writes": true,
+      "everyday": false,
+      "required": ["action"],
+      "asks": [],
+      "runs": ["action", "boardId", "listId", "name", "pos"]
+    },
+    {
+      "name": "trelloWriteBoard",
+      "writes": true,
+      "everyday": false,
+      "required": ["action"],
+      "asks": [],
+      "runs": ["action", "boardId", "workspaceId", "name", "desc", "visibility", "prefs", "labelId", "color"]
+    }
+  ]
+}
