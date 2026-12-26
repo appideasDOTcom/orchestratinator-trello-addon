@@ -192,7 +192,10 @@ connector, start from the list's `template/`.
 | Tooling mechanics, once they work | `.claude/skills/<name>/SKILL.md` |
 | Recorded decisions, test results, instruction for people | `docs/` (stale ones move to `docs/retired/`) |
 
-Skills here: `channel-check` (reading the channel) and `addon-kit` (the list's
-tools). Two more are in the Jira repo's `.claude/skills/`, for when they are
-needed: `hosted-tools` (building an add-on that signs in) and `release-to-list`
-(getting a version onto the public list). Write our own once we have done it.
+Skills here: `channel-check` (reading the channel, and a meeting with a lead),
+`addon-kit` (the list's tools) and `sign-in-addon` (how this add-on was made,
+checked, run on a real board and submitted). Tools: `scripts/can-sign-in.mjs`
+(can a service be signed in to, from its public pages) and
+`scripts/make-submission.sh` (pack, bundle, sums, and what differs from the last
+one). For a pull request to the public list, the Jira repo's `release-to-list`
+skill has the steps; nobody has done that from here.

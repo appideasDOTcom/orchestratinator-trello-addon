@@ -72,7 +72,11 @@ Afterwards the workspace's owner, in Trello itself, put the archived card back o
 its board. Dragging it from the archived items did not do it: the tool still read
 the card as archived. The card's three-dots menu, then Restore, did. Their
 picture of the board shows the card in its list again, with its label, due date,
-comment and checklist.
+comment and checklist. The tool then read the card as open (`"closed": false`),
+in the list it was archived from; after step 18 it had read `"closed": true`.
+
+In the app, 0.1.2 to 1.1.0 was found by Check now and went in with nothing asked,
+the sign-in kept and the tools answering (the desktop app's developer's reading).
 
 Not done: Atlassian's way of getting a replaced description or name back, and a
 check that Remove ends the access at Atlassian.

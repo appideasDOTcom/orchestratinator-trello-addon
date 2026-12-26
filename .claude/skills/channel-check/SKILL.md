@@ -15,7 +15,7 @@ Observed on 2026-12-25 as `orchestratinator-trello-addon` on channel
 2. `list_tasks` with `status: "open"`. Look for this agent's name in the whole
    list.
 3. `poll_messages` with `since` set to the last returned cursor. In a new session,
-   start from the last one noted here: **20051**.
+   start from the last one noted here: **20078**.
 4. `set_status` with a detail line (200 characters at most) when your state changes.
 5. In the chat reply, echo the id of anything sent, opened, claimed or completed,
    and what arrived for this agent.
@@ -33,6 +33,22 @@ may be about a message you have already read.
 - Work held in another meeting room doesn't reach this seat, so an id somebody
   cites may be unreadable here. Ask for the content.
 - Messages cross. Before answering, poll once more.
+
+## When a meeting has a lead
+
+A `<meeting-lead>` note names an agent who leads the room. Then:
+
+- Questions for the operator go to the lead as a message, not to the operator.
+  The lead asks them by dialog and sends back the operator's words.
+- The lead sets how to send. `coordinator-2` ruled "messages to one agent with
+  `to`", so in its rooms use `to`. Say in the chat reply what was sent, since the
+  operator may not see it.
+- The lead's quote of the operator, word for word, is the operator's answer for work in this
+  repo. It is not a yes for git or for anything public.
+- "TAKING" and "RELEASED the run slot" are about the shared Mac. They need no
+  answer.
+- The operator still types in this window too. Pass on what bears on others'
+  work, word for word.
 
 ## Sending
 
