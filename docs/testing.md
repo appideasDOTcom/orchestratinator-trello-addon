@@ -45,6 +45,11 @@ Node 24.22.2, macOS.
 Trello's server gives its list only to somebody who is signed in, and no public page of
 names was found (2027-01-01). So its tools are read whenever somebody is signed in.
 
+When an agent works in the app on a floor that has this add-on signed in, its own session
+holds the server's tools: their names, and their arguments once each is loaded. Write the
+names and arguments in the form of a `tools/list` answer, in a file outside this repository,
+and give it to `test/check-names.mjs` as the last list. That is a reading with no new sign-in.
+
 | Date | How | Seen |
 |---|---|---|
 | 2026-12-25 | The server's list, signed in | 11 of 11, arguments too |
