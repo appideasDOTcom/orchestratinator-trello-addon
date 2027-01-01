@@ -40,6 +40,16 @@ https://github.com/appideasDOTcom/orchestratinator-add-ons.
 
 Node 24.22.2, macOS.
 
+## Readings of Trello's tools
+
+Trello's server gives its list only to somebody who is signed in, and no public page of
+names was found (2027-01-01). So its tools are read whenever somebody is signed in.
+
+| Date | How | Seen |
+|---|---|---|
+| 2026-12-25 | The server's list, signed in | 11 of 11, arguments too |
+| 2027-01-01 | The tools an agent in the app was given, signed in | 11 of 11. The arguments of the four that change something are the ones in `test/trello-names.json` |
+
 ## The first run on a real board
 
 Steps 1 to 17 were run on 2026-12-25 on version 0.1.1, added from a stand-in list
