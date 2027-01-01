@@ -15,7 +15,7 @@ Observed on 2026-12-25 as `orchestratinator-trello-addon` on channel
 2. `list_tasks` with `status: "open"`. Look for this agent's name in the whole
    list.
 3. `poll_messages` with `since` set to the last returned cursor. In a new session,
-   start from the last one noted here: **20120**.
+   start from the last one noted here: **20144**.
 4. `set_status` with a detail line (200 characters at most) when your state changes.
 5. In the chat reply, echo the id of anything sent, opened, claimed or completed,
    and what arrived for this agent.
@@ -44,7 +44,12 @@ A `<meeting-lead>` note names an agent who leads the room. Then:
   `to`", so in its rooms use `to`. Say in the chat reply what was sent, since the
   operator may not see it.
 - The lead's quote of the operator, word for word, is the operator's answer for work in this
-  repo. It is not a yes for git or for anything public.
+  repo. It is not a yes for git or for anything public: ask for that in this window,
+  as the last line of a reply. `AskUserQuestion` goes to the lead instead.
+- The lead can change in mid-meeting. The newest note counts, and a question
+  already sent stays with whoever got it.
+- A `<meeting-lead>` note about a message, and a nudge about the same one, can both
+  arrive. Read once, act once.
 - "TAKING" and "RELEASED the run slot" are about the shared Mac. They need no
   answer.
 - The operator still types in this window too. Pass on what bears on others'

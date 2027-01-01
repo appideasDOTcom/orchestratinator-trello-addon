@@ -6,14 +6,16 @@ An add-on that connects the APP(ideas) Orchestratinator
 This file is the repo's brief: rulings, their reasons, and what is undecided.
 Keep it current in the same pass as the change that makes it untrue.
 
-## State, 2026-12-25
+## State, 2026-12-26
 
-- **Submission 6 (version 1.1.1) is with the list's owner and `coordinator-2`**:
-  the version for the list, a number the operator chose (20114). It is `addon/` as
-  it stands, and its sums are in `docs/testing.md`. It replaces 1.1.0 (submission 5),
-  which was never listed. It is not on the public list: that takes a pull request,
-  which is git, and the operator's to allow (the Jira repo's `release-to-list`
-  skill has the steps). Once it is listed, 1.1.1 never changes.
+- **Version 1.1.1 is on the public list** since 2026-12-26 (submission 6, pull
+  request 4 of the add-ons repository, merged by the operator). The number was the
+  operator's (20114). **It never changes now**: any change under `addon/`, the
+  README included, needs a higher version first, and the operator's new yes for its
+  pull request. The sums are in `docs/testing.md`.
+- **Owed before the app's 0.20 ships** (20144), neither of it work here: the
+  operator's sign-in at Atlassian in a packaged build, and Check now at the release
+  commit.
 - **The list's owner read submission 1 and refused one thing** (19985): a move of a
   card to another board ran unasked. It changes who can see the card, and Trello
   drops the card's history and some members. So `boardId` is in `unless`. Three
@@ -201,5 +203,5 @@ Skills here: `channel-check` (reading the channel, and a meeting with a lead),
 checked, run on a real board and submitted). Tools: `scripts/can-sign-in.mjs`
 (can a service be signed in to, from its public pages) and
 `scripts/make-submission.sh` (pack, bundle, sums, and what differs from the last
-one). For a pull request to the public list, the Jira repo's `release-to-list`
-skill has the steps; nobody has done that from here.
+one). `npm run test:breakages` shows that the tests can fail. The
+`release-to-list` skill has the steps to the public list, and for a QA audit.

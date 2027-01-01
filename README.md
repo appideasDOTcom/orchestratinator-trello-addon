@@ -22,10 +22,11 @@ You need [Node](https://nodejs.org) 24 or later.
 ```
 npm install
 npm test
+npm run test:breakages
 npm run lint
 ```
 
-`npm install` fetches the linter only. No test talks to Trello, and none needs an account. They hold the manifest to the names written down in `test/trello-names.json`, and try the scripts on a stand-in service on your computer; what the tools do is Trello's server, and `docs/testing.md` records what a run on a real board showed.
+`npm run test:breakages` breaks a copy of the add-on and its scripts in one way at a time, and expects the tests to fail each time. `npm install` fetches the linter only. No test talks to Trello, and none needs an account. They hold the manifest to the names written down in `test/trello-names.json`, and try the scripts on a stand-in service on your computer; what the tools do is Trello's server, and `docs/testing.md` records what a run on a real board showed.
 
 To check the folder as the public list does, use the tools of the [add-ons repository](https://github.com/appideasDOTcom/orchestratinator-add-ons).
 

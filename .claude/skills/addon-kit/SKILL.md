@@ -18,6 +18,10 @@ the machine's default alone:
 N24=$(ls -d "$HOME"/.nvm/versions/node/v24.*/bin | tail -1); export PATH="$N24:$PATH"
 ```
 
+The `PATH` lasts for one command only: put that line in each. On an older Node,
+`npm test` here says "Could not find ... test/*.test.mjs", which looks like a
+missing file and is the wrong Node.
+
 ## A copy to work in
 
 The add-ons repository is read-only for this agent. From this repo's root, with it
@@ -62,5 +66,4 @@ node tools/call.mjs <folder> <tool> '<arguments as JSON>' --set key=value
 ## Handing over a pack
 
 `scripts/make-submission.sh <number>` makes a submission file (the `sign-in-addon`
-skill has the steps). The Jira repo's
-`release-to-list` skill has the steps for the public list, not done from here.
+skill has the steps). `release-to-list` has those for the public list.

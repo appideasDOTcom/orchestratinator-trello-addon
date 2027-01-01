@@ -60,9 +60,13 @@ Node 24 first (see `addon-kit`). From the repo root:
 ```sh
 npm install
 npm test
+npm run test:breakages
 npm run lint
 node test/check-names.mjs addon test/trello-names.json .captures/<the server's list>.json
 ```
+
+`test:breakages` breaks a copy in one way at a time and wants red each time: about
+a minute. Add a line to it for each new check. The three others can run at once.
 
 The last one ends with 1 for a name or argument the server doesn't have. Then
 `validate`, `pack` and `check` from a fresh copy of the list's repository
@@ -92,7 +96,7 @@ sign-in there. Ask for every call and answer, and for what asked.
 
 ## A submission
 
-1. Raise `version` in `addon/addon.json` (and `package.json`) for every one. The
+1. Raise `version` in `addon/addon.json`, `package.json` and its lock for every one. The
    operator picks the number for the list: ask before packing it.
 2. Run the checks, then `scripts/make-submission.sh <number>`. It copies the
    list's repository, runs `validate`, `pack` and `check`, writes the bundle to
@@ -105,5 +109,14 @@ sign-in there. Ask for every call and answer, and for what asked.
    sums, what changed, and what was seen on real Trello and by whom.
 5. Keep it in `.captures/submissions/`, and its sums in `docs/testing.md`.
 
-Getting a version onto the public list is a pull request, which is the
-operator's. The Jira add-on's `release-to-list` skill has those steps.
+Getting a version onto the public list: the `release-to-list` skill.
+
+## Another add-on of this kind
+
+Copy `scripts/`, `test/`, `eslint.config.mjs`, `package.json` and these skills into
+its repository, then change what names Trello: `test/trello-names.json`, the
+address, sites, scopes and `promises` in `test/manifest.test.mjs`, the breakages
+for `addon/`, and the pull request's names. `can-sign-in.mjs`, `check-names.mjs`
+and `make-submission.sh` name no service. Start with `can-sign-in.mjs`, then the
+tool list. Write the README's promises and their tests together: QA found that gap
+here after the fact. Test every script from its first day, the helper ones too.
